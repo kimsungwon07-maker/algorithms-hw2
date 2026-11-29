@@ -1,7 +1,6 @@
 """Base62 encoding and decoding."""
 
 ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-_DIGITS = {character: value for value, character in enumerate(ALPHABET)}
 
 
 def encode(n):
@@ -29,9 +28,13 @@ def decode(s):
 
     value = 0
     for character in s:
-        try:
-            digit = _DIGITS[character]
-        except KeyError:
+        if "0" <= character <= "9":
+            digit = ord(character) - ord("0")
+        elif "a" <= character <= "z":
+            digit = ord(character) - ord("a") + 10
+        elif "A" <= character <= "Z":
+            digit = ord(character) - ord("A") + 36
+        else:
             raise ValueError(f"invalid Base62 character: {character!r}") from None
         value = value * len(ALPHABET) + digit
     return value
