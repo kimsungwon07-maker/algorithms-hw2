@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 
 from src.base62 import encode
 from src.hash_table import HashTable
+from src.linear_probe import LinearProbeHashTable
 
 
 class _StringTable(Protocol):
@@ -21,9 +22,9 @@ class Shortener:
         self._next_id = 0
 
     @property
-    def url_table(self) -> HashTable[str]:
-        if not isinstance(self._url_to_code, HashTable):
-            raise TypeError("URL table visualization requires a HashTable")
+    def url_table(self) -> HashTable[str] | LinearProbeHashTable:
+        if not isinstance(self._url_to_code, (HashTable, LinearProbeHashTable)):
+            raise TypeError("URL table visualization requires a supported hash table")
         return self._url_to_code
 
     @staticmethod

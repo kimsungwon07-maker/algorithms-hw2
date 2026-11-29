@@ -12,6 +12,8 @@ from urllib.parse import parse_qsl, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.hash_table import HashTable
+from src.linear_probe import LinearProbeHashTable
 from src.shortener import Shortener
 
 BODY_READ_TIMEOUT_SECONDS = 5
@@ -265,11 +267,19 @@ class ShortenerRequestHandler(BaseHTTPRequestHandler):
             with self.application_server.shortener_lock:
                 table = self.shortener.url_table
                 capacity = table.capacity
+                entry_count = len(table)
+                load_factor = table.load_factor
+                is_linear = isinstance(table, LinearProbeHashTable)
                 buckets = tuple(
                     (
                         index,
                         tuple(
-                            (key, code, table.hash_trace(key))
+                            (
+                                key,
+                                code,
+                                table.hash_trace(key),
+                                table.probe_trace(key) if is_linear else (),
+                            )
                             for key, code in entries
                         ),
                     )
@@ -282,48 +292,109 @@ class ShortenerRequestHandler(BaseHTTPRequestHandler):
             )
             return
 
-        body_parts = ["<p>URL → 코드 해시 테이블</p><ol>"]
+        body_parts = [
+            "<p>URL → 코드 해시 테이블</p>",
+            (
+                f"<p>방식: {'선형 탐지' if is_linear else '개별 체이닝'}; "
+                f"용량: {capacity}; 저장 키 개수: {entry_count}; "
+                f"적재율: {load_factor:.6f}</p><ol>"
+            ),
+        ]
+        if not is_linear and not isinstance(table, HashTable):
+            self._send_html(
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+                self._page("500 Internal Server Error", "<p>Unsupported hash table.</p>"),
+            )
+            return
+
         for index, entries in buckets:
+            if is_linear:
+                body_parts.append(f'<li class="slot">슬롯 {index}: ')
+                if not entries:
+                    body_parts.append("<strong>빈 슬롯</strong></li>")
+                    continue
+                key, code, trace, probe_path = entries[0]
+                body_parts.append(
+                    self._format_table_node(
+                        key, code, trace, capacity, scheme, host, probe_path
+                    )
+                )
+                body_parts.append("</li>")
+                continue
+
             body_parts.append(f"<li>버킷 {index}: ")
             if not entries:
                 body_parts.append("<code>NULL</code></li>")
                 continue
 
             nodes = []
-            for key, code, trace in entries:
-                safe_key = html.escape(key)
-                short_url = f"{scheme}://{host}/{code}"
-                safe_short_url = html.escape(short_url, quote=True)
-                previous = 0
-                steps = []
-                for character, value in zip(key, trace):
-                    step = (
-                        f"h = (31 * {previous} + ord({character!r})) "
-                        f"% {capacity} = {value}"
-                    )
-                    steps.append(html.escape(step))
-                    previous = value
-                explanation = "; ".join(steps) if steps else "h = 0"
+            for key, code, trace, _ in entries:
                 nodes.append(
-                    '<span class="node">'
-                    f"<code>URL 키: {safe_key}</code>; "
-                    f"<code>단축 코드: {html.escape(code)}</code>; "
-                    f'<a href="{safe_short_url}">{html.escape(short_url)}</a> '
-                    "<details><summary>Horner 해시 계산 과정</summary>"
-                    f"<code>{explanation}</code></details></span>"
+                    self._format_table_node(
+                        key, code, trace, capacity, scheme, host, ()
+                    )
                 )
             body_parts.append(" → ".join(nodes) + " → <code>NULL</code></li>")
         body_parts.append("</ol>")
         body_parts.append('<p><a href="/">돌아가기</a></p>')
         self._send_html(HTTPStatus.OK, self._page("해시 테이블", "".join(body_parts)))
 
+    @staticmethod
+    def _format_table_node(
+        key: str,
+        code: str,
+        trace: tuple[int, ...],
+        capacity: int,
+        scheme: str,
+        host: str,
+        probe_path: tuple[int, ...],
+    ) -> str:
+        safe_key = html.escape(key)
+        short_url = f"{scheme}://{host}/{code}"
+        safe_short_url = html.escape(short_url, quote=True)
+        previous = 0
+        steps = []
+        for character, value in zip(key, trace):
+            step = (
+                f"h = (31 * {previous} + ord({character!r})) "
+                f"% {capacity} = {value}"
+            )
+            steps.append(html.escape(step))
+            previous = value
+        explanation = "; ".join(steps) if steps else "h = 0"
+        node = (
+            '<span class="node">'
+            f"<code>URL 키: {safe_key}</code>; "
+            f"<code>단축 코드: {html.escape(code)}</code>; "
+            f'<a href="{safe_short_url}">{html.escape(short_url)}</a> '
+            "<details><summary>Horner 해시 계산 과정</summary>"
+            f"<code>{explanation}</code></details>"
+        )
+        if probe_path:
+            escaped_path = " → ".join(str(index) for index in probe_path)
+            node += (
+                "<p>탐지 경로(시작 위치 → 저장 위치): "
+                f"<code>{escaped_path}</code>; 탐지 횟수: "
+                f"{len(probe_path)}</p>"
+            )
+        return node + "</span>"
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the URL shortener server.")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--table",
+        choices=("chaining", "linear"),
+        default="chaining",
+        help="hash-table strategy (default: chaining)",
+    )
     args = parser.parse_args()
 
-    server = ShortenerHTTPServer(("", args.port))
+    if args.table == "linear":
+        shortener = Shortener(table_class=LinearProbeHashTable)
+    else:
+        shortener = Shortener(table_class=HashTable)
+    server = ShortenerHTTPServer(("", args.port), shortener)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -4,6 +4,7 @@ import threading
 import unittest
 from urllib.parse import urlencode
 
+from src.linear_probe import LinearProbeHashTable
 from src.server import ShortenerHTTPServer
 from src.shortener import Shortener
 
@@ -140,6 +141,10 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("text/html", headers["Content-Type"])
         self.assertIn(b"URL \xe2\x86\x92 \xec\xbd\x94\xeb\x93\x9c", body)
+        self.assertIn("방식: 개별 체이닝".encode(), body)
+        self.assertIn("용량: 8".encode(), body)
+        self.assertIn("저장 키 개수: 1".encode(), body)
+        self.assertIn("적재율: 0.125000".encode(), body)
         self.assertIn(b"URL \xed\x82\xa4", body)
         self.assertIn(b"0", body)
         self.assertIn(b"&lt;script&gt;", body)
@@ -164,3 +169,88 @@ class ServerTests(unittest.TestCase):
         self.assertIn(first_url.encode(), body)
         self.assertIn(second_url.encode(), body)
         self.assertIn(b"</span> \xe2\x86\x92 <span class=\"node\">", body)
+
+
+class LinearProbeServerTests(unittest.TestCase):
+    def setUp(self):
+        self.shortener = Shortener(table_class=LinearProbeHashTable)
+        self.server = ShortenerHTTPServer(("127.0.0.1", 0), self.shortener)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.port = self.server.server_address[1]
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+
+    def request(self, method, path, body=None, headers=None):
+        connection = http.client.HTTPConnection(
+            "127.0.0.1", self.port, timeout=2
+        )
+        connection.request(method, path, body=body, headers=headers or {})
+        response = connection.getresponse()
+        result = response.status, response.headers, response.read()
+        connection.close()
+        return result
+
+    def test_linear_table_shorten_duplicate_redirect_and_error_statuses(self):
+        url = "https://linear.example.test/item"
+        request_body = json.dumps({"url": url})
+        request_headers = {"Content-Type": "application/json"}
+
+        status, _, first_body = self.request(
+            "POST", "/shorten", request_body, request_headers
+        )
+        first_code = json.loads(first_body)["code"]
+        second_status, _, second_body = self.request(
+            "POST", "/shorten", request_body, request_headers
+        )
+        second_code = json.loads(second_body)["code"]
+
+        self.assertEqual(status, 200)
+        self.assertEqual(second_status, 200)
+        self.assertEqual(first_code, second_code)
+        redirect_status, redirect_headers, _ = self.request(
+            "GET", f"/{first_code}"
+        )
+        self.assertEqual(redirect_status, 302)
+        self.assertEqual(redirect_headers["Location"], url)
+
+        invalid_status, _, _ = self.request(
+            "POST",
+            "/shorten",
+            json.dumps({"url": "ftp://invalid.example.test"}),
+            request_headers,
+        )
+        missing_status, _, _ = self.request("GET", "/missing-code")
+        self.assertEqual(invalid_status, 400)
+        self.assertEqual(missing_status, 404)
+
+    def test_linear_table_page_shows_every_slot_stats_and_probe_trace(self):
+        first_url = "https://linear.example.test/0"
+        colliding_url = "https://linear.example.test/8"
+        table = self.shortener.url_table
+        self.assertEqual(
+            table.hash_trace(first_url)[-1],
+            table.hash_trace(colliding_url)[-1],
+        )
+        self.shortener.shorten(first_url)
+        self.shortener.shorten(colliding_url)
+
+        status, headers, body = self.request("GET", "/table")
+
+        self.assertEqual(status, 200)
+        self.assertIn("text/html", headers["Content-Type"])
+        self.assertIn("방식: 선형 탐지".encode(), body)
+        self.assertIn("용량: 8".encode(), body)
+        self.assertIn("저장 키 개수: 2".encode(), body)
+        self.assertIn("적재율: 0.250000".encode(), body)
+        for index in range(8):
+            self.assertIn(f"슬롯 {index}:".encode(), body)
+        self.assertIn("빈 슬롯".encode(), body)
+        self.assertIn(first_url.encode(), body)
+        self.assertIn(colliding_url.encode(), body)
+        self.assertIn("Horner 해시 계산 과정".encode(), body)
+        self.assertIn("탐지 경로(시작 위치 → 저장 위치):".encode(), body)
+        self.assertIn("탐지 횟수: 2".encode(), body)

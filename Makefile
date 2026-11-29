@@ -3,6 +3,7 @@
 #
 #   make test        유닛 테스트 (tests/test_*.py)
 #   make serve       단축 URL 웹 서버 (포트 8000)
+#   make serve-linear 선형 탐지 방식 웹 서버 (포트 8000)
 #   make experiment  적재율에 따른 탐지 횟수 실험
 #   make clean       캐시 정리
 #
@@ -10,7 +11,7 @@
 
 PORT ?= 8000
 
-.PHONY: all test serve experiment clean
+.PHONY: all test serve serve-linear experiment clean
 
 all: test
 
@@ -18,7 +19,10 @@ test:
 	@python3 -m unittest discover -s tests -v
 
 serve:
-	@python3 src/server.py --port $(PORT)
+	@python3 src/server.py --table chaining --port $(PORT)
+
+serve-linear:
+	@python3 src/server.py --table linear --port $(PORT)
 
 experiment:
 	@python3 experiments/probe_experiment.py
