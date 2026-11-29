@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="480" y="32" text-anchor="middle" font-family="sans-serif" font-size="20">Separate-chaining probe counts</text>
+<line x1="82" y1="488.00" x2="928" y2="488.00" stroke="#dddddd"/>
+<text x="70" y="492.00" text-anchor="end" font-family="sans-serif" font-size="12">0</text>
+<line x1="82" y1="408.00" x2="928" y2="408.00" stroke="#dddddd"/>
+<text x="70" y="412.00" text-anchor="end" font-family="sans-serif" font-size="12">1</text>
+<line x1="82" y1="328.00" x2="928" y2="328.00" stroke="#dddddd"/>
+<text x="70" y="332.00" text-anchor="end" font-family="sans-serif" font-size="12">2</text>
+<line x1="82" y1="248.00" x2="928" y2="248.00" stroke="#dddddd"/>
+<text x="70" y="252.00" text-anchor="end" font-family="sans-serif" font-size="12">3</text>
+<line x1="82" y1="168.00" x2="928" y2="168.00" stroke="#dddddd"/>
+<text x="70" y="172.00" text-anchor="end" font-family="sans-serif" font-size="12">4</text>
+<line x1="82" y1="88.00" x2="928" y2="88.00" stroke="#dddddd"/>
+<text x="70" y="92.00" text-anchor="end" font-family="sans-serif" font-size="12">5</text>
+<line x1="82.00" y1="88" x2="82.00" y2="488" stroke="#eeeeee"/>
+<text x="82.00" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">0.0</text>
+<line x1="187.75" y1="88" x2="187.75" y2="488" stroke="#eeeeee"/>
+<text x="187.75" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">0.5</text>
+<line x1="293.50" y1="88" x2="293.50" y2="488" stroke="#eeeeee"/>
+<text x="293.50" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">1.0</text>
+<line x1="399.25" y1="88" x2="399.25" y2="488" stroke="#eeeeee"/>
+<text x="399.25" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">1.5</text>
+<line x1="505.00" y1="88" x2="505.00" y2="488" stroke="#eeeeee"/>
+<text x="505.00" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">2.0</text>
+<line x1="610.75" y1="88" x2="610.75" y2="488" stroke="#eeeeee"/>
+<text x="610.75" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">2.5</text>
+<line x1="716.50" y1="88" x2="716.50" y2="488" stroke="#eeeeee"/>
+<text x="716.50" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">3.0</text>
+<line x1="822.25" y1="88" x2="822.25" y2="488" stroke="#eeeeee"/>
+<text x="822.25" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">3.5</text>
+<line x1="928.00" y1="88" x2="928.00" y2="488" stroke="#eeeeee"/>
+<text x="928.00" y="510" text-anchor="middle" font-family="sans-serif" font-size="12">4.0</text>
+<line x1="82" y1="488" x2="928" y2="488" stroke="#333333"/>
+<line x1="82" y1="88" x2="82" y2="488" stroke="#333333"/>
+<text x="505.00" y="540" text-anchor="middle" font-family="sans-serif" font-size="14">Actual load factor (alpha)</text>
+<text x="22" y="288.00" text-anchor="middle" font-family="sans-serif" font-size="14" transform="rotate(-90 22 288.00)">Average compared nodes</text>
+<polyline points="134.86,397.00 187.72,389.40 240.64,378.64 293.50,368.24 346.36,356.72 399.28,349.84 452.14,340.28 505.00,330.48 557.86,316.32 610.72,304.72 663.64,301.64 716.50,290.64 769.36,279.16 822.28,267.56 875.14,256.88 928.00,250.04" fill="none" stroke="#1769aa" stroke-width="2"/>
+<circle cx="134.86" cy="397.00" r="2.5" fill="#1769aa"/>
+<circle cx="187.72" cy="389.40" r="2.5" fill="#1769aa"/>
+<circle cx="240.64" cy="378.64" r="2.5" fill="#1769aa"/>
+<circle cx="293.50" cy="368.24" r="2.5" fill="#1769aa"/>
+<circle cx="346.36" cy="356.72" r="2.5" fill="#1769aa"/>
+<circle cx="399.28" cy="349.84" r="2.5" fill="#1769aa"/>
+<circle cx="452.14" cy="340.28" r="2.5" fill="#1769aa"/>
+<circle cx="505.00" cy="330.48" r="2.5" fill="#1769aa"/>
+<circle cx="557.86" cy="316.32" r="2.5" fill="#1769aa"/>
+<circle cx="610.72" cy="304.72" r="2.5" fill="#1769aa"/>
+<circle cx="663.64" cy="301.64" r="2.5" fill="#1769aa"/>
+<circle cx="716.50" cy="290.64" r="2.5" fill="#1769aa"/>
+<circle cx="769.36" cy="279.16" r="2.5" fill="#1769aa"/>
+<circle cx="822.28" cy="267.56" r="2.5" fill="#1769aa"/>
+<circle cx="875.14" cy="256.88" r="2.5" fill="#1769aa"/>
+<circle cx="928.00" cy="250.04" r="2.5" fill="#1769aa"/>
+<line x1="82" y1="56" x2="106" y2="56" stroke="#1769aa" stroke-width="3"/>
+<text x="114" y="60" font-family="sans-serif" font-size="12">Success measured</text>
+<polyline points="134.86,398.00 187.72,388.00 240.64,378.00 293.50,368.00 346.36,358.00 399.28,348.00 452.14,338.00 505.00,328.00 557.86,318.00 610.72,308.00 663.64,298.00 716.50,288.00 769.36,278.00 822.28,268.00 875.14,258.00 928.00,248.00" fill="none" stroke="#72a9d8" stroke-width="2"/>
+<circle cx="134.86" cy="398.00" r="2.5" fill="#72a9d8"/>
+<circle cx="187.72" cy="388.00" r="2.5" fill="#72a9d8"/>
+<circle cx="240.64" cy="378.00" r="2.5" fill="#72a9d8"/>
+<circle cx="293.50" cy="368.00" r="2.5" fill="#72a9d8"/>
+<circle cx="346.36" cy="358.00" r="2.5" fill="#72a9d8"/>
+<circle cx="399.28" cy="348.00" r="2.5" fill="#72a9d8"/>
+<circle cx="452.14" cy="338.00" r="2.5" fill="#72a9d8"/>
+<circle cx="505.00" cy="328.00" r="2.5" fill="#72a9d8"/>
+<circle cx="557.86" cy="318.00" r="2.5" fill="#72a9d8"/>
+<circle cx="610.72" cy="308.00" r="2.5" fill="#72a9d8"/>
+<circle cx="663.64" cy="298.00" r="2.5" fill="#72a9d8"/>
+<circle cx="716.50" cy="288.00" r="2.5" fill="#72a9d8"/>
+<circle cx="769.36" cy="278.00" r="2.5" fill="#72a9d8"/>
+<circle cx="822.28" cy="268.00" r="2.5" fill="#72a9d8"/>
+<circle cx="875.14" cy="258.00" r="2.5" fill="#72a9d8"/>
+<circle cx="928.00" cy="248.00" r="2.5" fill="#72a9d8"/>
+<line x1="392" y1="56" x2="416" y2="56" stroke="#72a9d8" stroke-width="3"/>
+<text x="424" y="60" font-family="sans-serif" font-size="12">Success theoretical</text>
+<polyline points="134.86,468.40 187.72,448.12 240.64,426.80 293.50,408.40 346.36,386.52 399.28,373.16 452.14,349.12 505.00,325.04 557.86,308.28 610.72,292.24 663.64,261.76 716.50,245.68 769.36,224.32 822.28,207.76 875.14,192.44 928.00,167.60" fill="none" stroke="#d1495b" stroke-width="2"/>
+<circle cx="134.86" cy="468.40" r="2.5" fill="#d1495b"/>
+<circle cx="187.72" cy="448.12" r="2.5" fill="#d1495b"/>
+<circle cx="240.64" cy="426.80" r="2.5" fill="#d1495b"/>
+<circle cx="293.50" cy="408.40" r="2.5" fill="#d1495b"/>
+<circle cx="346.36" cy="386.52" r="2.5" fill="#d1495b"/>
+<circle cx="399.28" cy="373.16" r="2.5" fill="#d1495b"/>
+<circle cx="452.14" cy="349.12" r="2.5" fill="#d1495b"/>
+<circle cx="505.00" cy="325.04" r="2.5" fill="#d1495b"/>
+<circle cx="557.86" cy="308.28" r="2.5" fill="#d1495b"/>
+<circle cx="610.72" cy="292.24" r="2.5" fill="#d1495b"/>
+<circle cx="663.64" cy="261.76" r="2.5" fill="#d1495b"/>
+<circle cx="716.50" cy="245.68" r="2.5" fill="#d1495b"/>
+<circle cx="769.36" cy="224.32" r="2.5" fill="#d1495b"/>
+<circle cx="822.28" cy="207.76" r="2.5" fill="#d1495b"/>
+<circle cx="875.14" cy="192.44" r="2.5" fill="#d1495b"/>
+<circle cx="928.00" cy="167.60" r="2.5" fill="#d1495b"/>
+<line x1="82" y1="76" x2="106" y2="76" stroke="#d1495b" stroke-width="3"/>
+<text x="114" y="80" font-family="sans-serif" font-size="12">Failure measured</text>
+<polyline points="134.86,468.00 187.72,448.01 240.64,428.00 293.50,408.00 346.36,388.00 399.28,367.99 452.14,348.00 505.00,328.00 557.86,308.00 610.72,288.01 663.64,268.00 716.50,248.00 769.36,228.00 822.28,207.99 875.14,188.00 928.00,168.00" fill="none" stroke="#e89a9a" stroke-width="2"/>
+<circle cx="134.86" cy="468.00" r="2.5" fill="#e89a9a"/>
+<circle cx="187.72" cy="448.01" r="2.5" fill="#e89a9a"/>
+<circle cx="240.64" cy="428.00" r="2.5" fill="#e89a9a"/>
+<circle cx="293.50" cy="408.00" r="2.5" fill="#e89a9a"/>
+<circle cx="346.36" cy="388.00" r="2.5" fill="#e89a9a"/>
+<circle cx="399.28" cy="367.99" r="2.5" fill="#e89a9a"/>
+<circle cx="452.14" cy="348.00" r="2.5" fill="#e89a9a"/>
+<circle cx="505.00" cy="328.00" r="2.5" fill="#e89a9a"/>
+<circle cx="557.86" cy="308.00" r="2.5" fill="#e89a9a"/>
+<circle cx="610.72" cy="288.01" r="2.5" fill="#e89a9a"/>
+<circle cx="663.64" cy="268.00" r="2.5" fill="#e89a9a"/>
+<circle cx="716.50" cy="248.00" r="2.5" fill="#e89a9a"/>
+<circle cx="769.36" cy="228.00" r="2.5" fill="#e89a9a"/>
+<circle cx="822.28" cy="207.99" r="2.5" fill="#e89a9a"/>
+<circle cx="875.14" cy="188.00" r="2.5" fill="#e89a9a"/>
+<circle cx="928.00" cy="168.00" r="2.5" fill="#e89a9a"/>
+<line x1="392" y1="76" x2="416" y2="76" stroke="#e89a9a" stroke-width="3"/>
+<text x="424" y="80" font-family="sans-serif" font-size="12">Failure theoretical</text>
+</svg>
