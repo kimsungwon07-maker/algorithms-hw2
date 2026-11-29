@@ -20,6 +20,12 @@ class Shortener:
         self._code_to_url = table_class()
         self._next_id = 0
 
+    @property
+    def url_table(self) -> HashTable[str]:
+        if not isinstance(self._url_to_code, HashTable):
+            raise TypeError("URL table visualization requires a HashTable")
+        return self._url_to_code
+
     @staticmethod
     def _validate_url(url: str) -> None:
         if not isinstance(url, str):

@@ -1,5 +1,6 @@
 """A string-keyed hash table using separate chaining."""
 
+from collections.abc import Iterator
 from typing import Generic, TypeVar
 
 _Value = TypeVar("_Value")
@@ -47,11 +48,32 @@ class HashTable(Generic[_Value]):
         return self._size
 
     @staticmethod
-    def _bucket_index(key: str, capacity: int) -> int:
+    def _hash_steps(key: str, capacity: int) -> Iterator[int]:
         value = 0
         for character in key:
             value = (31 * value + ord(character)) % capacity
+            yield value
+
+    @classmethod
+    def _bucket_index(cls, key: str, capacity: int) -> int:
+        value = 0
+        for value in cls._hash_steps(key, capacity):
+            pass
         return value
+
+    def hash_trace(self, key: str) -> tuple[int, ...]:
+        if not isinstance(key, str):
+            raise TypeError("key must be a string")
+        return tuple(self._hash_steps(key, self.capacity))
+
+    def iter_buckets(self) -> Iterator[tuple[int, tuple[tuple[str, _Value], ...]]]:
+        for index, bucket in enumerate(self._buckets):
+            entries = []
+            node = bucket
+            while node is not None:
+                entries.append((node.key, node.value))
+                node = node.next
+            yield index, tuple(entries)
 
     def put(self, key: str, value: _Value) -> None:
         if not isinstance(key, str):
