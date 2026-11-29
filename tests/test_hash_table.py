@@ -86,7 +86,8 @@ class HashTableTests(unittest.TestCase):
             table.get("y")
         self.assertEqual(table.last_comparisons, 3)
 
-        table.get("b")
+        with self.assertRaises(KeyError):
+            table.get("b")
         self.assertEqual(table.last_comparisons, 0)
 
 
